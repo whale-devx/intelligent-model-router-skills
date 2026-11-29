@@ -29,7 +29,7 @@ No native model executor, live benchmark importer, or calibrated prediction exis
 ### 1. Host conformance
 
 [Codex CLI catalog replay](HOST-TESTS.md#codex-cli-catalog-and-recommendation-2026-11-30)
-records pagination and catalog-only abstention on two CLI versions of the same host.
+records pagination and catalog-only abstention on two CLI versions of the same host. The [native session trial](HOST-TESTS.md#native-codex-selection-2026-11-30) covers explicit selection, automatic activation, a locally eligible candidate, catalog-only abstention and two unrelated controls.
 
 
 - [x] Add reproducible `npx skills` installation/package checks; see [installation evidence](INSTALLATION-TESTS.md).
