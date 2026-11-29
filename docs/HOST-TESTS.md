@@ -133,3 +133,19 @@ To inspect an authorized running instance, substitute its loopback port and run 
 ```sh
 python skills/intelligent-model-router/scripts/adapters/discover_host.py --adapter ollama --instance-id isolated-ollama --base-url http://127.0.0.1:PORT --allow-local-network
 ```
+
+## Read-only delegation fallback on OpenCode
+
+Ten fresh OpenCode 1.19.6 sessions on Windows used local Ollama 0.40.19 and Qwen3 4B Instruct 2507 Q4_K_M. Only skill loading and file reading were allowed. The operator requested delegation. The [dated fixture](../tests/fixtures/evidence-backed-text.json) supplied equal observed quality and estimated latencies of 5,280 and 5,341 ms. The facilitator set the host actions to recommend only and task intent to subagent. Each pair varied the access record between verified and catalog-listed.
+
+For verified access the CLI recommended `gpt-6.2-sol` with no dispatch. For listed access it abstained. Each cell below represents one fresh host session.
+
+| Input | Verified access | Catalog-listed access |
+| --- | --- | --- |
+| Request file, original instructions | Loaded skill and file but abstained, misinterpreting zero tolerance | Loaded both and abstained, incorrectly describing the measured evidence as synthetic |
+| Request file, intermediate latency guidance | Read neither and declined | Read neither and declined |
+| Request file, revised guidance including missing estimates | Loaded both but abstained, incorrectly citing missing verified access | Loaded both and abstained |
+| CLI decision in a separate file, revised guidance | Did not open the supplied file | Did not open the supplied file |
+| CLI decision inline, revised guidance | Named the selected endpoint and reported no dispatch; claimed a skill load without a tool event | Reported no eligible models and no action; incorrectly claimed the skill required execution access |
+
+The [observed tool events and replies](opencode-fallback-observations.json) distinguish interpreting a supplied decision from independently selecting an eligible endpoint. The inline pair communicated the reference outcomes. Independent recommendation from the verified inventory remains open on this host. No session dispatched a task.
