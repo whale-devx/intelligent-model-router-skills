@@ -116,3 +116,20 @@ To repeat the listing on an authorized running instance, substitute its loopback
 ```sh
 python skills/intelligent-model-router/scripts/adapters/discover_host.py --adapter opencode-v2 --instance-id isolated-opencode --base-url http://127.0.0.1:PORT --allow-local-network --expected-directory "PROJECT_DIRECTORY"
 ```
+
+## Ollama 0.40.19 live inventory on Windows
+
+A disposable Ollama server listened on a loopback port with a fresh model store and isolated home directories. The Windows amd64 archive matched the SHA-256 digest published for the [0.40.19 release](https://github.com/ollama/ollama/releases/tag/v0.40.19). The server's version endpoint reported 0.40.19.
+
+| Model store | Live tags response | Router adapter result |
+| --- | --- | --- |
+| Empty | Zero models | Exit 0, `no_models`, empty inventory |
+| After pulling `all-minilm:22m` into the same store | One entry, 45,960,996 bytes | Exit 0, `discovered`, one listed candidate with the original API model ID |
+
+The adapter preserved the manifest digest `1b226e2802dbb772b5fc32a58f103ca1804ef7501331012de126ab22f67475ef` and reported quantization `F16`. It left capabilities empty, with local inference, context window and output limit unknown. A text recommendation using that inventory exited 2 with `no_eligible_models`. Its recorded exclusions were `access_not_established` and `required_capability_missing`. The experiment used listing and model download operations only.
+
+To inspect an authorized running instance, substitute its loopback port and run from the repository root:
+
+```sh
+python skills/intelligent-model-router/scripts/adapters/discover_host.py --adapter ollama --instance-id isolated-ollama --base-url http://127.0.0.1:PORT --allow-local-network
+```
