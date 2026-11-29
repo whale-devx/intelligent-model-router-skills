@@ -74,6 +74,24 @@ class ArenaTests(unittest.TestCase):
         self.assertNotIn("private-", notice)
         self.assertEqual(imported["lineage"][0]["mapping"], entry)
 
+    def test_registry_keeps_review_in_lineage_and_preserves_rankable_evidence(self):
+        provenance = dict(reviewer="fixture maintainer", reviewed_at="2026-11-20",
+                          source="local fixture declaration v2", rationale="same revision and effort")
+        entry = dict(MAP, provenance=provenance)
+        registry = {"schema_version": "1.0", "mappings": [entry]}
+        mapping = arena.identities(registry)
+        report = arena.normalize([ROW], mapping)
+        self.assertEqual(report["lineage"][0]["mapping"]["provenance"], provenance)
+        self.assertEqual(arena.check_request(mapping, self.request([MAP])), "matched")
+        legacy = arena.normalize([ROW], arena.identities([MAP]))
+        self.assertEqual(report["evidence"], legacy["evidence"])
+        self.assertEqual(report["source_notice"], legacy["source_notice"])
+        for invalid in (dict(registry, schema_version="2.0"), dict(registry, mappings=[MAP]),
+                        dict(registry, mappings=[dict(entry, provenance=dict(provenance, source=" "))]),
+                        dict(registry, mappings=[dict(entry, provenance=dict(provenance, reviewed_at="2026-02-30"))])):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                arena.identities(invalid)
+
     def test_invalid(self):
         for changes in (dict(rating_lower=None), dict(vote_count=0.5),
                         dict(leaderboard_publish_date="unknown")):
@@ -143,6 +161,14 @@ class ArenaTests(unittest.TestCase):
                         bound = arena.run(snapshot, mapping, request)
                         self.assertEqual(bound["evidence"], standalone["evidence"])
                         self.assertEqual(bound["request_identity_check"], "matched")
+                        review = dict(reviewer="fixture owner", reviewed_at="2026-11-20",
+                                      source="fixture declarations", rationale="identical fixture settings")
+                        registry = {"schema_version": "1.0", "mappings": [dict(MAP, provenance=review)]}
+                        mapping.write_text(json.dumps(registry), encoding="utf-8")
+                        reviewed = arena.run(snapshot, mapping, request)
+                        self.assertEqual(reviewed["request_identity_check"], "matched")
+                        self.assertEqual(reviewed["lineage"][0]["mapping"]["provenance"], review)
+                        self.assertEqual(reviewed["evidence"], bound["evidence"])
                         mapping.write_text(json.dumps([dict(MAP, model_name="Demo (Low)")]), encoding="utf-8")
                         with self.assertRaisesRegex(arena.IdentityMismatch, "absent"):
                             arena.run(snapshot, mapping, request)

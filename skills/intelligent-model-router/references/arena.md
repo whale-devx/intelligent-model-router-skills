@@ -25,6 +25,36 @@ attestation of configuration equivalence. Example using fictional identifiers:
   "configuration":"revision v2, high reasoning","model_key":"example/v2@high"}]
 ~~~
 
+For a local registry with review evidence attached to each active mapping, pass
+the same CLI argument a JSON object with schema_version and mappings. Each
+entry has the identity fields above and a provenance object. This example uses
+fictional identifiers and a local document reference:
+
+~~~json
+{
+  "schema_version": "1.0",
+  "mappings": [{
+    "organization": "Example", "model_name": "Example (High)", "host_id": "my-host",
+    "endpoint_id": "endpoint-1", "provider": "example", "api_model_id": "example-v2",
+    "configuration": "revision v2, high reasoning", "model_key": "example/v2@high",
+    "provenance": {
+      "reviewer": "deployment maintainer",
+      "reviewed_at": "2026-11-20",
+      "source": "deployment manifest revision 42 and benchmark configuration note 7",
+      "rationale": "Both records identify revision v2 with high reasoning effort."
+    }
+  }]
+}
+~~~
+
+The reviewer records the date, an identifiable source and the reason the
+endpoint matches the benchmark configuration. Each equivalent endpoint carries
+its own review. Keep the registry in local version control if past revisions
+must be retained. The importer copies the review to private lineage, treats
+source references as plain text, and preserves the evidence values and public
+attribution notice. The operator remains responsible for checking the cited
+material. An empty mappings list records no verified identities.
+
 Supply the [v1 routing request](contract.md) you intend to use, including its
 reviewed inventory. The importer compares the host ID, endpoint ID, provider,
 API model ID and configuration-specific `model_key` for every mapping. It also
