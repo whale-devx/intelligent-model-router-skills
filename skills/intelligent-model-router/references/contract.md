@@ -141,6 +141,8 @@ Outputs contain `schema_version`, `engine_version`, `as_of`, `status`, `selected
 `action`, `execution_status`, `requires_approval`, `estimated_success_probability`,
 `rankings`, `excluded`, `evidence`, `ignored_evidence`, `warnings`, `reasons`.
 
+When a request specifies `max_cost_usd`, the decision includes `cost_limit_check` with the supplied limit and one entry per inventory candidate in ID order. Each entry reports the supplied `cost_upper_bound_usd` and its comparison (`within_limit`, `exceeds_limit`, or `unknown`). Equality passes this gate, including a zero bound under a zero limit. A missing bound stays null even when an estimate exists. Other eligibility and quality checks still apply. These are caller-supplied bounds; actual charges require separate billing evidence.
+
 `status` is `selected`, `needs_inventory`, `no_eligible_models`, or
 `insufficient_evidence`. Invalid input produces a minimal redacted `invalid_input`
 envelope. `selected` is null unless a candidate was chosen. It includes endpoint ID,

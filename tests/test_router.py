@@ -72,6 +72,25 @@ class RoutingTests(unittest.TestCase):
         self.request["models"][1].pop("estimated_cost_usd")
         self.assertEqual(self.run_route()["selected"]["id"], "example-a")
 
+    def test_cost_limit_trace_uses_bounds_including_zero_and_missing(self):
+        self.request["policy"]["max_cost_usd"] = 0
+        a, b, c = self.request["models"]
+        a.update(estimated_cost_usd=0, cost_upper_bound_usd=0)
+        b.update(estimated_cost_usd=0, cost_upper_bound_usd=None)
+        c.update(estimated_cost_usd=0, cost_upper_bound_usd=1)
+        self.request["models"].reverse()
+        result = self.run_route()
+        self.assertEqual(result["cost_limit_check"], {"max_cost_usd": 0, "candidates": [
+            {"id": a["id"], "cost_upper_bound_usd": 0, "status": "within_limit"},
+            {"id": b["id"], "cost_upper_bound_usd": None, "status": "unknown"},
+            {"id": c["id"], "cost_upper_bound_usd": 1, "status": "exceeds_limit"},
+        ]})
+        self.assertEqual({r["id"] for r in result["excluded"]}, {b["id"], c["id"]})
+        self.request["models"] = []
+        self.assertEqual(self.run_route()["cost_limit_check"]["candidates"], [])
+        self.request["policy"].pop("max_cost_usd")
+        self.assertNotIn("cost_limit_check", self.run_route())
+
     def test_no_inventory(self):
         self.request["models"] = []
         self.assertEqual(self.run_route()["status"], "needs_inventory")
