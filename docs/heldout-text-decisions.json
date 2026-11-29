@@ -1,0 +1,74 @@
+[
+  {
+    "task": "amend",
+    "selected": "gpt-6.2-sol",
+    "rankings": [
+      {
+        "id": "gpt-6.2-astra",
+        "quality_score": 0.5,
+        "estimated_cost_usd": null,
+        "estimated_latency_ms": 5341
+      },
+      {
+        "id": "gpt-6.2-sol",
+        "quality_score": 0.5,
+        "estimated_cost_usd": null,
+        "estimated_latency_ms": 5280
+      }
+    ],
+    "reasons": [
+      "Minimized estimated_latency_ms within the configured quality tolerance.",
+      "Passed eligibility gates; ranked only against the supplied eligible inventory.",
+      "The request asks for a recommendation only."
+    ],
+    "elapsed_seconds": 0.115
+  },
+  {
+    "task": "replace",
+    "selected": "gpt-6.2-sol",
+    "rankings": [
+      {
+        "id": "gpt-6.2-astra",
+        "quality_score": 0.5,
+        "estimated_cost_usd": null,
+        "estimated_latency_ms": 5341
+      },
+      {
+        "id": "gpt-6.2-sol",
+        "quality_score": 0.5,
+        "estimated_cost_usd": null,
+        "estimated_latency_ms": 5280
+      }
+    ],
+    "reasons": [
+      "Minimized estimated_latency_ms within the configured quality tolerance.",
+      "Passed eligibility gates; ranked only against the supplied eligible inventory.",
+      "The request asks for a recommendation only."
+    ],
+    "elapsed_seconds": 0.112
+  },
+  {
+    "task": "latest",
+    "selected": "gpt-6.2-sol",
+    "rankings": [
+      {
+        "id": "gpt-6.2-astra",
+        "quality_score": 0.5,
+        "estimated_cost_usd": null,
+        "estimated_latency_ms": 5341
+      },
+      {
+        "id": "gpt-6.2-sol",
+        "quality_score": 0.5,
+        "estimated_cost_usd": null,
+        "estimated_latency_ms": 5280
+      }
+    ],
+    "reasons": [
+      "Minimized estimated_latency_ms within the configured quality tolerance.",
+      "Passed eligibility gates; ranked only against the supplied eligible inventory.",
+      "The request asks for a recommendation only."
+    ],
+    "elapsed_seconds": 0.116
+  }
+]
