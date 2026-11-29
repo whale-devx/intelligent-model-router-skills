@@ -98,3 +98,21 @@ operations actually exposed, and sanitized observations. Do not record API keys.
 
 Add a dated result file only after performing the tests. Include failures and unknowns,
 not just successes. Never run paid inference or alter host settings without permission.
+
+## OpenCode 1.19.6 live catalog on Windows
+
+The Windows x64 executable from `opencode-windows-x64@1.19.6` reported version 1.19.6. The server ran in a disposable project with isolated home and configuration directories, without inherited provider credentials. It listened on a loopback port selected for this trial. The health endpoint returned HTTP 200. The listing used the experimental model route on the running server.
+
+| Adapter request | Observed result |
+| --- | --- |
+| Exact project directory | Exit 0, live discovery, 12 candidates with listed access, 40 deprecated entries skipped. |
+| Provider `opencode`, model `beam-free` | Exit 0, one listed candidate, 51 entries filtered. |
+| Different expected project directory | Exit 1, `scope_mismatch`, empty inventory. |
+
+The filtered record went into a text recommendation request with no benchmark evidence. The routing CLI exited 2 with `no_eligible_models`, excluded the candidate for `access_not_established` and recorded `not_executed`. The service was stopped after the trial. Counts describe that local configuration and observation. The executable supplied the version separately from the listing.
+
+To repeat the listing on an authorized running instance, substitute its loopback port and project directory below. Run from the repository root.
+
+```sh
+python skills/intelligent-model-router/scripts/adapters/discover_host.py --adapter opencode-v2 --instance-id isolated-opencode --base-url http://127.0.0.1:PORT --allow-local-network --expected-directory "PROJECT_DIRECTORY"
+```
