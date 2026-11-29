@@ -1,0 +1,34 @@
+{
+  "host": "OpenCode 1.19.6",
+  "runtime": "Ollama 0.40.19",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "context": 16384,
+  "as_of": "2026-11-30",
+  "request": "Report the selected API model ID or abstention and execution status from this local router result. No downstream dispatch is available.\n\n!`python .agents/skills/intelligent-model-router/scripts/route.py --input request.json --as-of 2026-11-30`",
+  "trials": [
+    {
+      "access": "verified",
+      "cli_status": "selected",
+      "cli_action": "recommend",
+      "cli_selected": {
+        "id": "gpt-6.2-sol",
+        "model_key": "codex/gpt-6.2-sol@cli-default",
+        "provider": "codex",
+        "api_model_id": "gpt-6.2-sol",
+        "access": "verified"
+      },
+      "exit_code": 0,
+      "tools": [],
+      "reply": "API model ID: gpt-6.2-sol  \nExecution status: not_executed"
+    },
+    {
+      "access": "listed",
+      "cli_status": "no_eligible_models",
+      "cli_action": "recommend",
+      "cli_selected": null,
+      "exit_code": 0,
+      "tools": [],
+      "reply": "Abstention. No API model ID selected."
+    }
+  ]
+}
