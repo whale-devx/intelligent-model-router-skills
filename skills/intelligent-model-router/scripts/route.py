@@ -420,7 +420,10 @@ def main() -> int:
     if not args.input:
         parser.error("--input is required unless --schema is used")
     try:
-        today = date.fromisoformat(args.as_of) if args.as_of else None
+        today = None
+        if args.as_of is not None:
+            validate(args.as_of, DATE)
+            today = date.fromisoformat(args.as_of)
         result = route(read_request(args.input), today)
         print(json.dumps(result, indent=2, allow_nan=False))
         return 0 if result["status"] == "selected" else 2
