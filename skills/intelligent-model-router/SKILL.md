@@ -1,6 +1,6 @@
 ---
 name: intelligent-model-router
-description: Select models from the user's available inventory for auto-model routing, task delegation, or creating subagents. Compare task-relevant benchmark evidence, access, privacy, cost, and latency. Use before model selection or a safe handoff, not for ordinary tasks that do not need routing.
+description: Select models from the user's available inventory for auto-model routing, task delegation, or creating subagents. Compare task-relevant benchmark evidence, access, privacy, cost, and latency. Use when a task requires model selection or a safe handoff. Skip ordinary work that needs no routing decision.
 license: Apache-2.0
 compatibility: Any host supporting Agent Skills. Optional offline helpers require Python 3.10+. No server, provider account, network access, or API key is required for the instruction-only workflow.
 ---
@@ -88,8 +88,13 @@ The helper reads local JSON and prints a routing plan. It never calls an AI mode
 
 Without Python, apply the same eligibility and evidence rules in the conversation.
 Explain the evidence and uncertainty; do not claim the deterministic helper ran.
-When evidence is missing or incomparable, return `insufficient_evidence` and the
-missing requirements. Keep available alternatives visible without inventing scores.
+Use the first applicable status from the helper:
+
+- `needs_inventory` when no candidates were supplied. Ask for a permitted inventory.
+- `no_eligible_models` when the eligibility filters exclude every supplied candidate. Explain the exclusions.
+- `insufficient_evidence` when candidates remain eligible but their shared evidence does not meet comparison requirements. Identify the missing evidence.
+
+Keep available alternatives visible without inventing scores.
 Do not relabel synthetic examples as real measurements.
 
 ## 5. Hand the plan to the host
