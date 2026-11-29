@@ -46,7 +46,7 @@ be recorded separately. Directory targets in installer tests are not running hos
 - [x] Add opt-in listing adapters and an [explicit permission contract](../skills/intelligent-model-router/references/live-discovery.md).
 - [x] Keep catalog-listed models ineligible for execution; add router-contract regression checks.
 - [x] Add synthetic/loopback tests for offline snapshots, denied access, stale data, rate limits, and no models.
-- [ ] Validate the OpenCode experimental v2 contract on a real authorized host/version.
+- [x] Validate the OpenCode experimental v2 contract on a real authorized host/version. See the [live 1.19.6 catalog trial](HOST-TESTS.md#opencode-1196-live-catalog-on-windows).
 - [ ] Record a real Ollama inventory without assuming local inference or tool support.
 - [ ] Add trusted access-verification and exact benchmark-identity mapping evidence.
 

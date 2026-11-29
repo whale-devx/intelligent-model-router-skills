@@ -17,8 +17,9 @@ It never starts a host, scans ports, reads credential stores, or calls inference
 OpenCode's older `/provider` and `/config/providers` APIs are **not** interchangeable
 with this adapter. Select the adapter explicitly; there is no version guessing or
 fallback probing. A 404 or changed schema is a reported failure, not an empty success.
-This adapter's protocol is source-reviewed and fixture-tested; that is not proof of
-compatibility with every OpenCode release or a live authenticated user account.
+On Windows, a live OpenCode 1.19.6 server returned listed candidates for the
+expected project. The adapter rejected a different expected directory. The trial
+used an isolated local instance without provider credentials.
 
 The schema shipped in OpenCode v1.19.6 places the underlying model ID in
 `api.id` for the `native` and `aisdk` variants. Its empty model uses zero
