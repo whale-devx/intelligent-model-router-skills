@@ -35,3 +35,15 @@ Both eligible fixed models then received each held-out request twice, in forward
 All three strategies had zero abstentions, process failures and observed tool-policy violations. Fixed timings are measured CLI wall time. Router timings are reconstructed by adding the previously measured per-task router overhead to the selected response time; no live dispatcher was timed. The calibration latency ordering reversed on the held-out median. The six-run P95 is the maximum, and the two draws per task are repeated observations on only three distinct prompts. These measurements do not establish a latency advantage. Neither per-run prices nor an actual user preference was supplied.
 
 Reproduce the table with `python tools/evaluate_heldout_text.py`. It runs the actual router with the frozen evidence, verifies the selection and scores the [recorded answers](heldout-text-observations.json) without invoking a model.
+
+### Sensitivity to task selection
+
+Run `python tools/evaluate_heldout_text.py --paired-latency` to compare the same task and repetition in each strategy. Negative differences mean the first strategy was faster. The final column drops both repetitions of each task in turn and shows the range of the three resulting medians.
+
+| First minus second | First faster / tied / slower | Median paired difference | Leave-one-task-out medians, min to max |
+| --- | --- | ---: | ---: |
+| Router replay minus fixed Sol | 0 / 0 / 6 | +115 ms | +113.5 to +115.5 ms |
+| Router replay minus fixed Astra | 4 / 0 / 2 | -156.5 ms | -221.5 to +4.5 ms |
+| Fixed Sol minus fixed Astra | 4 / 0 / 2 | -270.5 ms | -337 to -107.5 ms |
+
+Dropping the `amend` task reverses the sign for router replay versus Astra. Against Sol the entire difference comes from the measured CLI overhead because the router selected Sol for every request. The earlier table summarizes each strategy separately; this comparison takes differences within each matched run before computing the median. The omission range describes sensitivity within these three tasks. Estimating uncertainty for a broader workload would require a representative task sample.
