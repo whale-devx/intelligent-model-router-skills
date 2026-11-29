@@ -36,7 +36,7 @@ records pagination and catalog-only abstention on two CLI versions of the same h
 - [ ] Test activation and recommendation on at least two distinct live hosts.
 - [ ] Record host/version/date and pass/fail for every step in [HOST-TESTS.md](HOST-TESTS.md).
 - [ ] Verify one real model-aware delegation path with user-authorized access.
-- [ ] Verify recommendation fallback on a live host that cannot select models.
+- [ ] Verify recommendation fallback on a live host that cannot select models. The [read-only OpenCode trial](HOST-TESTS.md#read-only-delegation-fallback-on-opencode) communicated the inline CLI decision but missed the eligible endpoint from the inventory alone.
 
 No paid probes without approval. Installation success and confirmed execution must
 be recorded separately. Directory targets in installer tests are not running hosts.

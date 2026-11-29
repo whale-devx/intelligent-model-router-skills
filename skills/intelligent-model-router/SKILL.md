@@ -87,6 +87,10 @@ interpolating untrusted model IDs into shell commands. No dependency install is 
 The helper reads local JSON and prints a routing plan. It never calls an AI model.
 
 Without Python, apply the same eligibility and evidence rules in the conversation.
+A zero quality tolerance keeps every candidate tied for the highest quality score.
+In latency mode, if every candidate within tolerance has a latency estimate, choose
+the lowest estimate. If any estimate is missing, retain the quality ranking.
+When delegation is unavailable, report that recommendation and its execution status.
 Explain the evidence and uncertainty; do not claim the deterministic helper ran.
 Use the first applicable status from the helper:
 
