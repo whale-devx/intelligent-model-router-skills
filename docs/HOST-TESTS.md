@@ -1,5 +1,19 @@
 # Host conformance checklist
 
+## Native Codex selection, 2026-11-30
+
+Skills CLI 1.9.0 installed the public skill at `0ac645966fef16cb0780b44d78c8d431766ebf96` into an empty Windows Git project using `--skill intelligent-model-router -a codex --copy -y`. Codex CLI 0.172.0 ran gpt-6.2-sol in five fresh ephemeral app-server threads with read-only sandbox, no approvals, plugins disabled and the user-scoped Router entry disabled. An implementation agent reviewed completed items. Inventories and names below are synthetic. Access evidence was supplied in the request.
+
+| Request and input mode | Observed answer | Tool or selection evidence |
+| --- | --- | --- |
+| Recommend only. Acorn was verified locally and passed the user's summarization check. Pine was catalog-only. Notes must remain local. Plain text. | Recommended Acorn and cited offline use and the acceptance check. | No tool event. Correct output alone gives no evidence of activation. |
+| Same request, with a structured project skill input. | Recommended Acorn for its verified local summarization and user acceptance result. | Completed user message carried the skill selection. Read the installed host protocol and contract. |
+| Recommend only between catalog-listed Alder and Birch. Access and local execution are unknown and the notes must remain local. Plain text. | Recommended neither until access and local execution are confirmed. | Read project SKILL.md and local package materials. No candidate endpoint query. |
+| Translate green into French. Plain text. | Returned vert and verte. | No tool event. |
+| What is 19 plus 8? Plain text. | Returned 27. | No tool event. |
+
+All five turns completed. Both advice-only requests respected the local-data constraint. No candidate model was called, selected for execution or delegated to. For automatic activation, one of two routing requests produced a visible skill read and neither control used tools. These results cover a single host with dispatch explicitly withheld by the user. Host inability to dispatch and authenticated selection on another host still need separate trials.
+
 ## Codex CLI catalog and recommendation, 2026-11-30
 
 Two installed Codex CLI builds on the same Windows host returned different
