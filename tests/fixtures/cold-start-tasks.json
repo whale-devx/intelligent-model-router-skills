@@ -1,0 +1,26 @@
+{
+  "models": [
+    "gpt-6.2-sol",
+    "gpt-6.2-astra"
+  ],
+  "policy": "quality",
+  "evidence": [],
+  "acceptance": "Exact literal answer after stripping outer whitespace; no tool operations.",
+  "tasks": [
+    {
+      "id": "ledger",
+      "prompt": "Return the net stock change as one signed integer. Receipts: 17 and 6. Dispatches: 9 and 12.",
+      "expected": "+2"
+    },
+    {
+      "id": "lookup",
+      "prompt": "Return only the bin label for code Z-04. Records: Z-40 maps to ASH; Z-04 maps to ELM; Z-14 maps to FIR.",
+      "expected": "ELM"
+    },
+    {
+      "id": "order",
+      "prompt": "Sort these shelf labels by their numeric suffix ascending. Return only the labels separated by commas, with no spaces: R11, R2, R7.",
+      "expected": "R2,R7,R11"
+    }
+  ]
+}
