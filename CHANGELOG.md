@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Show each candidate's supplied cost bound and comparison with a requested spending limit.
+
 - Enforce the documented YYYY-MM-DD format for CLI replay dates consistently across Python versions.
 
 - Explain evidence-related abstention with the missing model keys and the

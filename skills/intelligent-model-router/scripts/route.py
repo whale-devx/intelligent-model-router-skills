@@ -152,6 +152,13 @@ def fresh(stamp: str, today: date, days: int) -> bool:
     return 0 <= (today - date.fromisoformat(stamp)).days <= days
 
 
+def cost_bound_status(model: dict, limit) -> str:
+    bound = model.get("cost_upper_bound_usd")
+    if bound is None:
+        return "unknown"
+    return "within_limit" if bound <= limit else "exceeds_limit"
+
+
 def eligibility(model: dict, task: dict, policy: dict, today: date) -> list[str]:
     reasons = []
     access_source = model["access_source"].strip()
@@ -175,8 +182,7 @@ def eligibility(model: dict, task: dict, policy: dict, today: date) -> list[str]
     if task.get("output_tokens", 0) and (model.get("max_output_tokens") is None or
                                         model["max_output_tokens"] < task["output_tokens"]):
         reasons.append("output_capacity_insufficient_or_unknown")
-    if policy.get("max_cost_usd") is not None and (model.get("cost_upper_bound_usd") is None or
-                                                 model["cost_upper_bound_usd"] > policy["max_cost_usd"]):
+    if policy.get("max_cost_usd") is not None and cost_bound_status(model, policy["max_cost_usd"]) != "within_limit":
         reasons.append("cost_bound_exceeded_or_unknown")
     if policy.get("max_latency_ms") is not None and (model.get("estimated_latency_ms") is None or
                                                     model["estimated_latency_ms"] > policy["max_latency_ms"]):
@@ -310,6 +316,14 @@ def route(request: dict, today: date | None = None) -> dict:
               "execution_status": "not_executed", "requires_approval": False,
               "estimated_success_probability": None, "rankings": [], "excluded": [],
               "evidence": [], "ignored_evidence": {}, "warnings": [], "reasons": []}
+    limit = policy.get("max_cost_usd")
+    if limit is not None:
+        result["cost_limit_check"] = {
+            "max_cost_usd": limit,
+            "candidates": [{"id": m["id"], "cost_upper_bound_usd": m.get("cost_upper_bound_usd"),
+                            "status": cost_bound_status(m, limit)}
+                           for m in sorted(models, key=lambda item: item["id"])],
+        }
     if not models:
         result["reasons"].append("Provide an authorized host inventory or a user-declared model list.")
         return result
