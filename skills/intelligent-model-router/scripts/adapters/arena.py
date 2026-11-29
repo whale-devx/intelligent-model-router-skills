@@ -39,16 +39,36 @@ def read_local(path, limit):
     return data
 
 
+def validate_provenance(record):
+    fields = {"reviewer", "reviewed_at", "source", "rationale"}
+    if not isinstance(record, dict) or set(record) != fields:
+        raise ValueError("invalid identity provenance")
+    validate(record["reviewed_at"], DATE)
+    for field in ("reviewer", "source", "rationale"):
+        validate(record[field], TEXT)
+        if not record[field].strip():
+            raise ValueError("empty identity provenance")
+
+
 def identities(items):
+    registry = isinstance(items, dict)
+    if registry:
+        if set(items) != {"schema_version", "mappings"} or items["schema_version"] != "1.0":
+            raise ValueError("invalid identity registry")
+        items = items["mappings"]
     if not isinstance(items, list) or len(items) > 1000:
         raise ValueError("expected mapping array")
+    fields = IDENTITY | {"provenance"} if registry else IDENTITY
     result = {}
     keys = {}
     endpoints = set()
     for item in items:
-        if not isinstance(item, dict) or set(item) != IDENTITY:
+        if not isinstance(item, dict) or set(item) != fields:
             raise ValueError("invalid identity mapping")
-        for value in item.values():
+        if registry:
+            validate_provenance(item["provenance"])
+        for field in IDENTITY:
+            value = item[field]
             validate(value, TEXT)
             if not value.strip():
                 raise IdentityMismatch("Mapping identifiers and configuration must contain text.")
