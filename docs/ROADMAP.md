@@ -75,7 +75,7 @@ and independently verified endpoint mappings remain open.
 
 ### 5. Partial coverage and identity
 
-- [ ] Evaluate a documented method for partial evidence coverage without silent imputation.
+- [x] Evaluate a documented method for partial evidence coverage without silent imputation. The [bounded comparison experiment](PARTIAL-COVERAGE.md) exercises all 2,268 incomplete patterns across a fixed three-model, two-origin ranking grid. Runtime selection retains the complete-cohort rule.
 - [ ] Add a model-identity registry with explicit mapping provenance.
 
 ### 6. Evaluate the router itself
