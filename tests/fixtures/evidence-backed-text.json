@@ -1,0 +1,116 @@
+{
+  "router_request": {
+    "schema_version": "1.0",
+    "host": {
+      "id": "codex-cli",
+      "actions": [
+        "recommend"
+      ]
+    },
+    "task": {
+      "kind": "text",
+      "language": "en",
+      "intent": "recommend",
+      "risk": "low",
+      "required_capabilities": [
+        "text"
+      ]
+    },
+    "policy": {
+      "mode": "latency",
+      "min_sources": 1,
+      "quality_tolerance": 0
+    },
+    "models": [
+      {
+        "id": "gpt-6.2-sol",
+        "api_model_id": "gpt-6.2-sol",
+        "model_key": "codex/gpt-6.2-sol@cli-default",
+        "provider": "codex",
+        "access": "verified",
+        "observed_at": "2026-11-30",
+        "access_source": "observed Codex CLI text sessions",
+        "capabilities": [
+          "text"
+        ],
+        "actions": [
+          "recommend"
+        ],
+        "local": false,
+        "estimated_latency_ms": 5280
+      },
+      {
+        "id": "gpt-6.2-astra",
+        "api_model_id": "gpt-6.2-astra",
+        "model_key": "codex/gpt-6.2-astra@cli-default",
+        "provider": "codex",
+        "access": "verified",
+        "observed_at": "2026-11-30",
+        "access_source": "observed Codex CLI text sessions",
+        "capabilities": [
+          "text"
+        ],
+        "actions": [
+          "recommend"
+        ],
+        "local": false,
+        "estimated_latency_ms": 5341
+      }
+    ],
+    "evidence": [
+      {
+        "source_id": "observed-text",
+        "origin_id": "observed-text",
+        "cohort_id": "cold-start-three",
+        "model_key": "codex/gpt-6.2-sol@cli-default",
+        "task": "text",
+        "language": "en",
+        "metric": "exact-match",
+        "harness": "codex-cli-0.172.0",
+        "kind": "capability",
+        "direction": "higher",
+        "value": 1.0,
+        "sample_size": 3,
+        "observed_at": "2026-11-30",
+        "source_url": "https://github.com/whale-devx/intelligent-model-router-skills/blob/c09d9c0915108b6d557c90051a0f549cb5f8aa57/docs/cold-start-observations.json",
+        "license": "repository license",
+        "synthetic": false
+      },
+      {
+        "source_id": "observed-text",
+        "origin_id": "observed-text",
+        "cohort_id": "cold-start-three",
+        "model_key": "codex/gpt-6.2-astra@cli-default",
+        "task": "text",
+        "language": "en",
+        "metric": "exact-match",
+        "harness": "codex-cli-0.172.0",
+        "kind": "capability",
+        "direction": "higher",
+        "value": 1.0,
+        "sample_size": 3,
+        "observed_at": "2026-11-30",
+        "source_url": "https://github.com/whale-devx/intelligent-model-router-skills/blob/c09d9c0915108b6d557c90051a0f549cb5f8aa57/docs/cold-start-observations.json",
+        "license": "repository license",
+        "synthetic": false
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "amend",
+      "prompt": "Count the final reserved seats. Start at 15; cancel 4; reserve 7; cancel 3. Return only the integer.",
+      "expected": "15"
+    },
+    {
+      "id": "replace",
+      "prompt": "In the list WOOD, METAL, CLAY replace only the middle item with GLASS. Return only the resulting items joined by slash characters.",
+      "expected": "WOOD/GLASS/CLAY"
+    },
+    {
+      "id": "latest",
+      "prompt": "For parcel F2 the scans are 11:40 EAST, 09:45 WEST, 11:04 NORTH. F3 was at SOUTH at 12:00. Return only F2's last scanned location.",
+      "expected": "EAST"
+    }
+  ]
+}
