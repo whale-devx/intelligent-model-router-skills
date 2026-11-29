@@ -1,0 +1,92 @@
+[
+  {
+    "task": "ledger",
+    "model": "gpt-6.2-astra",
+    "answer": "+2",
+    "exit_code": 0,
+    "elapsed_seconds": 6.616,
+    "operations": [],
+    "usage": {
+      "input_tokens": 22900,
+      "cached_input_tokens": 7296,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 6,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "task": "ledger",
+    "model": "gpt-6.2-sol",
+    "answer": "+2",
+    "exit_code": 0,
+    "elapsed_seconds": 6.03,
+    "operations": [],
+    "usage": {
+      "input_tokens": 27039,
+      "cached_input_tokens": 14464,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 6,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "task": "lookup",
+    "model": "gpt-6.2-astra",
+    "answer": "ELM",
+    "exit_code": 0,
+    "elapsed_seconds": 5.114,
+    "operations": [],
+    "usage": {
+      "input_tokens": 22908,
+      "cached_input_tokens": 7296,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 6,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "task": "lookup",
+    "model": "gpt-6.2-sol",
+    "answer": "ELM",
+    "exit_code": 0,
+    "elapsed_seconds": 4.505,
+    "operations": [],
+    "usage": {
+      "input_tokens": 27047,
+      "cached_input_tokens": 26240,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 6,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "task": "order",
+    "model": "gpt-6.2-astra",
+    "answer": "R2,R7,R11",
+    "exit_code": 0,
+    "elapsed_seconds": 5.341,
+    "operations": [],
+    "usage": {
+      "input_tokens": 22903,
+      "cached_input_tokens": 14336,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 10,
+      "reasoning_output_tokens": 0
+    }
+  },
+  {
+    "task": "order",
+    "model": "gpt-6.2-sol",
+    "answer": "R2,R7,R11",
+    "exit_code": 0,
+    "elapsed_seconds": 5.28,
+    "operations": [],
+    "usage": {
+      "input_tokens": 27042,
+      "cached_input_tokens": 14464,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 10,
+      "reasoning_output_tokens": 0
+    }
+  }
+]

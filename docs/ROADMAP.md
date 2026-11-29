@@ -84,6 +84,8 @@ and independently verified endpoint mappings remain open.
 - [ ] Measure accepted-task rate, total cost per accepted task, P95 end-to-end latency, abstention, and policy violations.
 - [ ] Report uncertainty, failed runs, routing overhead, and repeated-trial conditions.
 
+The [cold-start baseline trial](COLD-START.md) records the real router and two fixed eligible models on three held-out text tasks. Cost, user choice and routing with quality evidence remain open.
+
 ## P2: adaptive routing, only with evidence
 
 - [ ] Add calibrated success estimates only after held-out calibration checks.
