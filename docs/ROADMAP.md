@@ -47,7 +47,7 @@ be recorded separately. Directory targets in installer tests are not running hos
 - [x] Keep catalog-listed models ineligible for execution; add router-contract regression checks.
 - [x] Add synthetic/loopback tests for offline snapshots, denied access, stale data, rate limits, and no models.
 - [x] Validate the OpenCode experimental v2 contract on a real authorized host/version. See the [live 1.19.6 catalog trial](HOST-TESTS.md#opencode-1196-live-catalog-on-windows).
-- [ ] Record a real Ollama inventory without assuming local inference or tool support.
+- [x] Record a real Ollama inventory without assuming local inference or tool support. See the [empty and populated 0.40.19 inventories](HOST-TESTS.md#ollama-04019-live-inventory-on-windows).
 - [ ] Add trusted access-verification and exact benchmark-identity mapping evidence.
 
 The new helpers can make real HTTP listing requests when authorized. Tests use fixture

@@ -21,6 +21,10 @@ On Windows, a live OpenCode 1.19.6 server returned listed candidates for the
 expected project. The adapter rejected a different expected directory. The trial
 used an isolated local instance without provider credentials.
 
+On Windows, a live Ollama 0.40.19 server returned an empty inventory and then a
+single entry after a model download. The adapter preserved the manifest digest
+and quantization while leaving access at `listed`.
+
 The schema shipped in OpenCode v1.19.6 places the underlying model ID in
 `api.id` for the `native` and `aisdk` variants. Its empty model uses zero
 context and output limits. The adapter reports those capacities as unknown.
