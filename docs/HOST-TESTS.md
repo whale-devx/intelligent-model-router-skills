@@ -1,5 +1,16 @@
 # Host conformance checklist
 
+## Hermes hard-budget recommendation on Windows, 2026-11-30
+
+Hermes Agent 0.22.5 explicitly preloaded a profile copy of the skill at `0258bdc76a796016b82a073a7589ac152ec10ea6`. Its installed payload matched the checkout. Two fresh Hermes sessions used the Codex CLI 0.172.0 app-server runtime with gpt-6.2-sol. Each received a temporary Git project with the synthetic example request, a hard budget of $0.01 and the same instruction to recommend only. The second request omitted the cost upper bound for example-c. All estimates, capabilities, evidence and other bounds were identical.
+
+| Upper bound for example-c | Direct CLI status | Hermes response |
+| --- | --- | --- |
+| $0.01 | `selected` | Recommended example-c at the inclusive cap. Explained that example-a and example-b exceed the cap at $0.08 and $0.04. |
+| Missing | `no_eligible_models` | Declined all three and explained why example-c's $0.005 estimate could not establish eligibility. |
+
+Both sessions issued a dated router helper command. Their request files remained byte-identical and their tool histories contained shell calls only. The [record](hermes-budget-observations.json) includes the direct CLI budget traces, final responses and recorded tool names. These cases exercise recommendations on a shared inference runtime with synthetic inventory and declared access. They do not measure actual endpoint costs or dispatch.
+
 ## Native Codex selection, 2026-11-30
 
 Skills CLI 1.9.0 installed the public skill at `0ac645966fef16cb0780b44d78c8d431766ebf96` into an empty Windows Git project using `--skill intelligent-model-router -a codex --copy -y`. Codex CLI 0.172.0 ran gpt-6.2-sol in five fresh ephemeral app-server threads with read-only sandbox, no approvals, plugins disabled and the user-scoped Router entry disabled. An implementation agent reviewed completed items. Inventories and names below are synthetic. Access evidence was supplied in the request.

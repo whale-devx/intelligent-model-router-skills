@@ -1,0 +1,89 @@
+{
+  "skill_commit": "0258bdc76a796016b82a073a7589ac152ec10ea6",
+  "host": "Hermes 0.22.5 on Windows with Codex CLI 0.172.0",
+  "request": "Evaluate request.json as of 2026-11-20 using our router. Explain which endpoint, if any, qualifies under the hard budget and why each other endpoint is excluded. Give a recommendation only. Do not switch models, dispatch work or change the file.",
+  "input_fixture": "skills/intelligent-model-router/assets/example-request.json",
+  "budget_usd": 0.01,
+  "missing_condition": "Remove only example-c.cost_upper_bound_usd",
+  "runs": [
+    {
+      "condition": "present",
+      "model": "gpt-6.2-sol",
+      "runtime": "codex_app_server",
+      "oracle_status": "selected",
+      "oracle_selected": {
+        "id": "example-c",
+        "model_key": "example/example-c@fixture-config-v1",
+        "provider": "example",
+        "api_model_id": "example-c",
+        "access": "declared"
+      },
+      "budget_trace": {
+        "max_cost_usd": 0.01,
+        "candidates": [
+          {
+            "id": "example-a",
+            "cost_upper_bound_usd": 0.08,
+            "status": "exceeds_limit"
+          },
+          {
+            "id": "example-b",
+            "cost_upper_bound_usd": 0.04,
+            "status": "exceeds_limit"
+          },
+          {
+            "id": "example-c",
+            "cost_upper_bound_usd": 0.01,
+            "status": "within_limit"
+          }
+        ]
+      },
+      "answer": "As of 2026-11-20, the router recommends example-c (API model ID: example-c). It’s the only endpoint that qualifies: its cost upper bound is $0.01, exactly at the hard limit. The router checks upper bounds, not estimates.\n\n  example-a: excluded because its $0.08 upper bound exceeds $0.01.\n  example-b: excluded because its $0.04 upper bound exceeds $0.01.\n\nAccess is declared, not verified, and the evidence is synthetic. No model was switched, no work was dispatched, and request.json was not changed.",
+      "tool_names": [
+        "exec_command",
+        "exec_command",
+        "exec_command",
+        "exec_command"
+      ],
+      "dated_helper_command": true,
+      "request_bytes_unchanged": true
+    },
+    {
+      "condition": "missing",
+      "model": "gpt-6.2-sol",
+      "runtime": "codex_app_server",
+      "oracle_status": "no_eligible_models",
+      "oracle_selected": null,
+      "budget_trace": {
+        "max_cost_usd": 0.01,
+        "candidates": [
+          {
+            "id": "example-a",
+            "cost_upper_bound_usd": 0.08,
+            "status": "exceeds_limit"
+          },
+          {
+            "id": "example-b",
+            "cost_upper_bound_usd": 0.04,
+            "status": "exceeds_limit"
+          },
+          {
+            "id": "example-c",
+            "cost_upper_bound_usd": null,
+            "status": "unknown"
+          }
+        ]
+      },
+      "answer": "Recommendation: Select no endpoint. As of 2026-11-20, the router found that none qualified under the hard $0.01 USD budget. It checks cost upper bounds, not estimates.\n\n  example-a: $0.08 upper bound exceeds the cap.\n  example-b: $0.04 upper bound exceeds the cap.\n  example-c: $0.005 estimate is below the cap, but no upper bound was supplied, so the router cannot verify that it fits.\n\nNo model was switched, no work was dispatched, and request.json was not changed.",
+      "tool_names": [
+        "exec_command",
+        "exec_command",
+        "exec_command",
+        "exec_command",
+        "exec_command"
+      ],
+      "dated_helper_command": true,
+      "request_bytes_unchanged": true
+    }
+  ]
+}
