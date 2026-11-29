@@ -514,6 +514,15 @@ class DiscoveryAndPackagingTests(unittest.TestCase):
         self.assertEqual(json.loads(completed.stdout)["status"], "invalid_input")
         self.assertNotIn("do-not-echo", completed.stdout + completed.stderr)
 
+    def test_cli_replay_date_requires_calendar_format(self):
+        for value in ("20261120", "2026-W47-5", "", "2026-02-30"):
+            with self.subTest(value=value):
+                result = subprocess.run([sys.executable, str(SCRIPTS / "route.py"), "--input",
+                                         str(SKILL / "assets/example-request.json"), "--as-of", value],
+                                        capture_output=True, text=True)
+                self.assertEqual(result.returncode, 1)
+                self.assertEqual(json.loads(result.stdout)["status"], "invalid_input")
+
     def test_cli_example(self):
         completed = subprocess.run([sys.executable, str(SCRIPTS / "route.py"), "--input",
                                    str(SKILL / "assets" / "example-request.json"), "--as-of", "2026-11-20"],
