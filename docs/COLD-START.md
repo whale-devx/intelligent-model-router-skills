@@ -47,3 +47,9 @@ Run `python tools/evaluate_heldout_text.py --paired-latency` to compare the same
 | Fixed Sol minus fixed Astra | 4 / 0 / 2 | -270.5 ms | -337 to -107.5 ms |
 
 Dropping the `amend` task reverses the sign for router replay versus Astra. Against Sol the entire difference comes from the measured CLI overhead because the router selected Sol for every request. The earlier table summarizes each strategy separately; this comparison takes differences within each matched run before computing the median. The omission range describes sensitivity within these three tasks. Estimating uncertainty for a broader workload would require a representative task sample.
+
+### Observed inference cost per accepted task
+
+Run `python tools/evaluate_heldout_text.py --costs` to report charge coverage alongside accepted and attempted counts for each strategy. The recorded trial has charges for 0/6 attempts per strategy. All 12 distinct model observations lack a billed amount. Both total inference spend and cost per accepted task are unknown. Router replay reuses the charges of the selected responses.
+
+For an observed charge, store the billed USD amount as an integer number of millionths of a dollar in the observation's optional `billed_usd_micros` field. Store zero only for an observed zero charge. Omit the field or use null when the charge is unknown. When all attempts have charges, the report sums every attempt, including failures and rejected answers, then divides by the number accepted. Zero acceptances leave the per-accepted amount undefined. The metric covers model inference and excludes local CLI compute.

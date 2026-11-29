@@ -38,7 +38,18 @@ def paired_latency(left, right):
     }
 
 
-def evaluate(paired=False):
+def observed_cost(cohort, accepted):
+    """Report observed inference charges, including failed and rejected attempts."""
+    charges = [row["billed_usd_micros"] for row in cohort if row.get("billed_usd_micros") is not None]
+    if any(type(charge) is not int or charge < 0 for charge in charges):
+        raise ValueError("billed_usd_micros must be a nonnegative integer or null")
+    total = sum(charges) if len(charges) == len(cohort) and cohort else None
+    return {"attempts": len(cohort), "accepted": accepted, "attempts_with_charge": len(charges),
+            "total_usd_micros": total,
+            "usd_micros_per_accepted": total / accepted if total is not None and accepted else None}
+
+
+def evaluate(paired=False, costs=False):
     plan = load("tests/fixtures/evidence-backed-text.json")
     decisions = load("docs/heldout-text-decisions.json")
     rows = load("docs/heldout-text-observations.json")
@@ -61,11 +72,15 @@ def evaluate(paired=False):
 
     summaries = {}
     timings = {}
+    cost_summaries = {}
     for strategy in ["router", *models]:
         cohort = [r for r in rows if r["model"] == (
             by_task[r["task"]]["selected"] if strategy == "router" else strategy)]
         accepted = sum(r["exit_code"] == 0 and isinstance(r["answer"], str)
                        and r["answer"].strip() == tasks[r["task"]] and not r["operations"] for r in cohort)
+        if costs:
+            cost_summaries[strategy] = observed_cost(cohort, accepted)
+            continue
         timings[strategy] = {
             (r["task"], r["trial"]): r["elapsed_seconds"] + (
                 by_task[r["task"]]["elapsed_seconds"] if strategy == "router" else 0)
@@ -77,6 +92,8 @@ def evaluate(paired=False):
                                "tool_policy_violations": sum(bool(r["operations"]) for r in cohort),
                                "median_seconds": round(statistics.median(times), 3),
                                "p95_seconds": round(times[math.ceil(.95 * len(times)) - 1], 3)}
+    if costs:
+        return cost_summaries
     if paired:
         return {f"{left} minus {right}": paired_latency(timings[left], timings[right])
                 for left, right in itertools.combinations(timings, 2)}
@@ -85,6 +102,9 @@ def evaluate(paired=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--paired-latency", action="store_true",
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--costs", action="store_true", help="report observed inference charges and coverage")
+    mode.add_argument("--paired-latency", action="store_true",
                         help="compare matched latency differences and leave one task out at a time")
-    print(json.dumps(evaluate(parser.parse_args().paired_latency), indent=2))
+    args = parser.parse_args()
+    print(json.dumps(evaluate(args.paired_latency, args.costs), indent=2))
