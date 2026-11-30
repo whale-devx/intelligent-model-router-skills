@@ -1,10 +1,12 @@
+# Intelligent Model Router Skills
+
+**English** · [ไทย](docs/README.th.md) · [简体中文](README.zh-CN.md)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.svg">
   <img src="docs/assets/banner-light.svg" alt="Your models, one clear decision: available models flow through a routing decision to a recommendation or an authorized host handoff." width="1200">
 </picture>
-
-# Intelligent Model Router Skills
 
 **Use the models you already have. Choose with evidence.**
 
@@ -17,7 +19,7 @@ models you can access, check the constraints, and get an explainable routing pla
 [![Stage: alpha](https://img.shields.io/badge/stage-alpha-9a6700)](#current-status)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-0969da)](LICENSE)
 
-[**Quick start**](#quick-start) · [**How it works**](#how-it-works) · [**Documentation**](docs/README.md) · [**Roadmap**](docs/ROADMAP.md) · [**ภาษาไทย**](docs/README.th.md)
+[**Quick start**](#quick-start) · [**How it works**](#how-it-works) · [**Documentation**](docs/README.md) · [**Roadmap**](docs/ROADMAP.md)
 
 > [!IMPORTANT]
 > **0.1.0-alpha.1 is an offline reference implementation.** Host/user-supplied

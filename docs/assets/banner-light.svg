@@ -1,6 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
   <title id="title">Your models. One clear decision.</title>
   <desc id="desc">A portable Agent Skill. Available model nodes connect to a routing decision, then to a recommendation or an authorized host handoff. This is a conceptual diagram, not an execution result.</desc>
+  <style>
+    .route-arrow { animation: pulse 1.4s ease-out both }
+    @keyframes pulse { from { opacity: .35 } to { opacity: 1 } }
+    @media (prefers-reduced-motion: reduce) { .route-arrow { animation: none } }
+  </style>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
       <stop stop-color="#f6f8fa"/><stop offset="1" stop-color="#e7f6ef"/>
@@ -27,7 +32,7 @@
     </g>
     <g fill="#096c54"><circle cx="644" cy="80" r="6"/><circle cx="644" cy="150" r="6"/><circle cx="644" cy="220" r="6"/></g>
     <rect x="794" y="114" width="72" height="72" rx="21" fill="#ddf5ec" stroke="#096c54" stroke-width="2"/>
-    <path d="M812 150 H842 M832 140 L842 150 L832 160" fill="none" stroke="#096c54" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="route-arrow" d="M812 150 H842 M832 140 L842 150 L832 160" fill="none" stroke="#096c54" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     <rect x="956" y="73" width="204" height="50" rx="12" fill="#ffffff" stroke="#8ea8bc"/>
     <rect x="956" y="177" width="204" height="50" rx="12" fill="#ffffff" stroke="#8ea8bc"/>
     <text x="1058" y="105" text-anchor="middle" fill="#162b3d" font-size="19">Recommend</text>
