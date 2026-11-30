@@ -92,7 +92,7 @@ The [cold-start baseline trial](COLD-START.md) records the real router and two f
 
 - [ ] Add calibrated success estimates only after held-out calibration checks.
 - [ ] Consider Pareto selection, contextual features, budget-aware exploration, and source-correlation models.
-- [ ] Keep feedback opt-in and local; do not collect prompts or inventory centrally.
+- [x] Provide opt-in local feedback for completed attempts. The [feedback command](../skills/intelligent-model-router/SKILL.md#optional-local-tools) records operator verdicts in a chosen SQLite file. Routing itself writes no feedback.
 
 ## Release gate
 
