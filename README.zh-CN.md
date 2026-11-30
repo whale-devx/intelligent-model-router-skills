@@ -18,7 +18,19 @@
 npx skills add whale-devx/intelligent-model-router-skills --skill intelligent-model-router
 ```
 
-需要用户级安装时添加 `-g`。也可以用 `-a claude-code` 指定安装目标。手动安装时，复制整个 `skills/intelligent-model-router/` 目录并保留脚本、资源和许可文件。只使用技能说明无需 Python。[安装指南](docs/GETTING-STARTED.md) · [各宿主与 API 客户端](docs/PORTABILITY.md)
+若要为当前用户安装，可运行：
+
+```sh
+npx skills add whale-devx/intelligent-model-router-skills --skill intelligent-model-router -g
+```
+
+若只为 Claude Code 安装到当前项目，可运行：
+
+```sh
+npx skills add whale-devx/intelligent-model-router-skills --skill intelligent-model-router -a claude-code
+```
+
+手动安装时，复制整个 `skills/intelligent-model-router/` 目录并保留脚本、资源和许可文件。只使用技能说明无需 Python。[安装指南](docs/GETTING-STARTED.md) · [各宿主与 API 客户端](docs/PORTABILITY.md)
 
 > 在创建子智能体前使用 intelligent-model-router。读取宿主允许我访问的模型，为每个实际任务比较相关证据。保留现有权限、隐私规则和预算。证据不足时说明缺少什么；无法委派时只给建议。
 
