@@ -135,4 +135,19 @@ recommendations. State when the current model is retained or when evidence is ti
 - [Synthetic request](assets/example-request.json): reproducible demonstration only.
 - [Empty inventory](assets/inventory-template.json): a safe starting point.
 
+When the operator asks to record feedback, use [feedback.py](scripts/feedback.py)
+with a local database path they select and a unique opaque ID for the completed attempt.
+Use the model actually invoked and the operator's accepted/rejected verdict.
+Keep prompts, responses, account identifiers and secrets out of these fields.
+For example, replace the sample path and identifiers with the operator's values:
+
+```sh
+python scripts/feedback.py --db feedback.sqlite record --attempt trial-001 --model example/model --outcome accepted
+python scripts/feedback.py --db feedback.sqlite summary
+```
+
+Repeating an identical record counts it once. Conflicting records for an existing
+attempt return an error. The summary counts only voluntarily recorded attempts.
+These counts do not enter routing scores or estimate success on future requests.
+
 For pinned local leaderboard evidence, see [Arena snapshot import](references/arena.md).
