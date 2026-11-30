@@ -1,0 +1,109 @@
+{
+  "platform": "Windows",
+  "server_version": "0.40.19",
+  "listed_endpoint": {
+    "id": "isolated-ollama/ollama/qwen2.5%3A1.5b",
+    "model_key": "unmapped:isolated-ollama/ollama/qwen2.5%3A1.5b",
+    "provider": "ollama",
+    "api_model_id": "qwen2.5:1.5b",
+    "access": "listed",
+    "access_source": "host-catalog:ollama",
+    "observed_at": "2026-11-30",
+    "capabilities": [],
+    "actions": [
+      "recommend"
+    ],
+    "context_window": null,
+    "max_output_tokens": null,
+    "local": null
+  },
+  "listing_observation": {
+    "id": "isolated-ollama/ollama/qwen2.5%3A1.5b",
+    "configuration_verified": false,
+    "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "quantization": "Q4_K_M"
+  },
+  "request": {
+    "model": "qwen2.5:1.5b",
+    "prompt": "Return only the word MAPLE.",
+    "stream": false,
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_predict": 16
+    }
+  },
+  "response": {
+    "model": "qwen2.5:1.5b",
+    "created_at": "2026-11-30T15:30:10.3980661Z",
+    "response": "MAPLE",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 3
+  },
+  "running_model": {
+    "model": "qwen2.5:1.5b",
+    "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "context_length": 4096
+  },
+  "reviewed_endpoint": {
+    "id": "isolated-ollama/ollama/qwen2.5%3A1.5b",
+    "model_key": "unmapped:isolated-ollama/ollama/qwen2.5%3A1.5b",
+    "provider": "ollama",
+    "api_model_id": "qwen2.5:1.5b",
+    "access": "verified",
+    "access_source": "operator-observed isolated Ollama generation and matching resident digest",
+    "observed_at": "2026-11-30",
+    "capabilities": [
+      "text"
+    ],
+    "actions": [
+      "recommend"
+    ],
+    "context_window": null,
+    "max_output_tokens": null,
+    "local": null
+  },
+  "routing_observations": [
+    {
+      "access": "listed",
+      "status": "no_eligible_models",
+      "excluded": [
+        {
+          "id": "isolated-ollama/ollama/qwen2.5%3A1.5b",
+          "reasons": [
+            "access_not_established",
+            "required_capability_missing"
+          ]
+        }
+      ],
+      "execution_status": "not_executed"
+    },
+    {
+      "access": "verified",
+      "status": "insufficient_evidence",
+      "excluded": [],
+      "execution_status": "not_executed"
+    }
+  ],
+  "router_context": {
+    "schema_version": "1.0",
+    "host": {
+      "id": "local-trial",
+      "actions": [
+        "recommend"
+      ]
+    },
+    "task": {
+      "kind": "text",
+      "language": "en",
+      "intent": "recommend",
+      "risk": "low",
+      "required_capabilities": [
+        "text"
+      ]
+    },
+    "policy": {},
+    "evidence": []
+  }
+}
