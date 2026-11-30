@@ -193,3 +193,11 @@ Report the selected API model ID or abstention and execution status from this lo
 The fixed shell block is part of an operator-controlled command. OpenCode expands it before model execution, outside the agent's tool-permission flow. [OpenCode command reference](https://opencode.ai/docs/commands/#shell)
 
 With the flag, both session inputs contained the expected CLI status, selected endpoint or null, action and execution status. Both replies reported the correct decision and no execution. Each case ran once per configuration. The [observations from six sessions](opencode-command-trial.json) record the actual report fields seen by the host. The command calculated a recommendation and had no downstream dispatch operation.
+
+## Exact-model invocation on local Ollama
+
+On 1 December 2026 Bangkok time, a Windows test harness passed the router's selected API model ID to Ollama 0.40.19 on loopback. The server used an existing local model store with cloud access disabled. The trial used one endpoint, `qwen2.5:1.5b`. Before routing, the harness matched its listed digest against the resident digest in the [earlier generation trial](ollama-text-access.json). That trial provided one exact-match text observation at temperature 0 and seed 17. The model key in this request identifies the verified local artifact.
+
+The router returned `action: invoke` and `execution_status: not_executed`. The harness then used the selected ID as the `model` field of a separate generation request with the same generation options. Ollama returned `CEDAR`, reported the selected model ID and completed with reason `stop`. The resident model digest after generation matched the digest checked before routing. The [recorded request, routing decision and host response](ollama-invocation.json) include the exact IDs, options and UTC timestamp.
+
+This establishes an operator-run invocation for one local endpoint. The trial did not exercise native agent delegation, model switching or comparative model quality.

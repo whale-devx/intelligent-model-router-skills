@@ -1,0 +1,152 @@
+{
+  "router_revision": "b8797a845010a9cab59782800e6492bc564d8d2e",
+  "as_of": "2026-11-30",
+  "server_version": "0.40.19",
+  "router_request": {
+    "schema_version": "1.0",
+    "host": {
+      "id": "local-ollama-harness",
+      "actions": [
+        "recommend",
+        "invoke"
+      ]
+    },
+    "task": {
+      "kind": "text",
+      "language": "en",
+      "intent": "auto",
+      "risk": "low",
+      "required_capabilities": [
+        "text"
+      ],
+      "safe_boundary": true
+    },
+    "policy": {
+      "authorized_actions": [
+        "invoke"
+      ]
+    },
+    "evidence": [
+      {
+        "source_id": "local-text-copy",
+        "origin_id": "observed-generation",
+        "cohort_id": "one-copy",
+        "model_key": "ollama/65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+        "task": "text",
+        "language": "en",
+        "metric": "exact-match",
+        "harness": "ollama-0.40.19-seed17",
+        "kind": "capability",
+        "direction": "higher",
+        "value": 1,
+        "sample_size": 1,
+        "observed_at": "2026-11-30",
+        "source_url": "https://github.com/whale-devx/intelligent-model-router-skills/blob/b8797a845010a9cab59782800e6492bc564d8d2e/docs/ollama-text-access.json",
+        "license": "repository license",
+        "synthetic": false
+      }
+    ],
+    "models": [
+      {
+        "id": "isolated-ollama/ollama/qwen2.5%3A1.5b",
+        "model_key": "ollama/65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+        "provider": "ollama",
+        "api_model_id": "qwen2.5:1.5b",
+        "access": "verified",
+        "access_source": "operator-observed isolated Ollama generation and matching resident digest",
+        "observed_at": "2026-11-30",
+        "capabilities": [
+          "text"
+        ],
+        "actions": [
+          "recommend",
+          "invoke"
+        ],
+        "context_window": null,
+        "max_output_tokens": null,
+        "local": null
+      }
+    ]
+  },
+  "decision": {
+    "schema_version": "1.0",
+    "engine_version": "0.1.0-alpha.1",
+    "as_of": "2026-11-30",
+    "status": "selected",
+    "selected": {
+      "id": "isolated-ollama/ollama/qwen2.5%3A1.5b",
+      "model_key": "ollama/65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+      "provider": "ollama",
+      "api_model_id": "qwen2.5:1.5b",
+      "access": "verified"
+    },
+    "action": "invoke",
+    "execution_status": "not_executed",
+    "requires_approval": false,
+    "estimated_success_probability": null,
+    "rankings": [
+      {
+        "id": "isolated-ollama/ollama/qwen2.5%3A1.5b",
+        "quality_score": 0.5,
+        "estimated_cost_usd": null,
+        "estimated_latency_ms": null
+      }
+    ],
+    "excluded": [],
+    "evidence": [
+      {
+        "origin_id": "observed-generation",
+        "cohort_id": "one-copy",
+        "records": [
+          {
+            "source_id": "local-text-copy",
+            "origin_id": "observed-generation",
+            "cohort_id": "one-copy",
+            "model_key": "ollama/65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+            "task": "text",
+            "language": "en",
+            "metric": "exact-match",
+            "harness": "ollama-0.40.19-seed17",
+            "kind": "capability",
+            "direction": "higher",
+            "value": 1,
+            "sample_size": 1,
+            "observed_at": "2026-11-30",
+            "source_url": "https://github.com/whale-devx/intelligent-model-router-skills/blob/b8797a845010a9cab59782800e6492bc564d8d2e/docs/ollama-text-access.json",
+            "license": "repository license",
+            "synthetic": false
+          }
+        ]
+      }
+    ],
+    "ignored_evidence": {},
+    "warnings": [
+      "Quality scores are cohort-relative heuristics, not success probabilities or calibrated confidence.",
+      "Only one model identity is eligible; no comparative advantage established.",
+      "Some evidence lacks confidence intervals; small score gaps may not be meaningful."
+    ],
+    "reasons": [
+      "Passed eligibility gates; ranked only against the supplied eligible inventory.",
+      "Host action is a plan only. Recheck access, policy, budget and tool permissions before dispatch."
+    ]
+  },
+  "host_request": {
+    "model": "qwen2.5:1.5b",
+    "prompt": "Return only the word CEDAR.",
+    "stream": false,
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_predict": 16
+    }
+  },
+  "host_response": {
+    "model": "qwen2.5:1.5b",
+    "created_at": "2026-11-30T18:19:05.6251519Z",
+    "response": "CEDAR",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 3
+  },
+  "resident_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+}

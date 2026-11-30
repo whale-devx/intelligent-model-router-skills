@@ -4,7 +4,7 @@
 
 **Current focus: P0 — prove real interoperability.** Installation verification is
 implemented. Opt-in model-list adapters now have protocol/fixture tests; live account
-access, host activation and a real authorized handoff still need separate evidence.
+access, host activation and delegated execution are tracked separately below.
 
 | Milestone | Status | What must be demonstrated |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ records pagination and catalog-only abstention on two CLI versions of the same h
 - [x] Add reproducible `npx skills` installation/package checks; see [installation evidence](INSTALLATION-TESTS.md).
 - [ ] Test activation and recommendation on at least two distinct live hosts.
 - [ ] Record host/version/date and pass/fail for every step in [HOST-TESTS.md](HOST-TESTS.md).
-- [ ] Verify one real model-aware delegation path with user-authorized access.
+- [ ] Verify one real model-aware delegation path with user-authorized access. The [Ollama invocation trial](HOST-TESTS.md#exact-model-invocation-on-local-ollama) confirms dispatch of a standalone text request to the selected model. Native delegation remains open.
 - [x] Verify recommendation fallback on a live host that cannot select models. The [operator-invoked OpenCode command](HOST-TESTS.md#operator-invoked-offline-routing-command) returned an eligible endpoint or abstention and reported no dispatch. The [read-only OpenCode trial](HOST-TESTS.md#read-only-delegation-fallback-on-opencode) communicated the inline CLI decision but missed the eligible endpoint from the inventory alone.
 
 No paid probes without approval. Installation success and confirmed execution must
