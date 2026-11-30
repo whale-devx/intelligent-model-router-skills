@@ -81,11 +81,12 @@ class NormalizationTests(unittest.TestCase):
                 self.assertIsNone(model["max_output_tokens"])
                 self.assertNotIn("private-marker", json.dumps(out))
 
-    def test_opencode_explicit_zero_input_limit_keeps_context_unknown(self):
+    def test_opencode_explicit_zero_input_limit_preserves_separate_context(self):
         listing = opencode_release_listing({"type": "native", "id": "underlying-model", "settings": {}})
         listing["data"][0]["limit"] = {"context": 4096, "input": 0, "output": 256}
         model, = d.normalize(listing, "opencode-v2", "release", TODAY)["inventory"]["models"]
-        self.assertIsNone(model["context_window"])
+        self.assertEqual(model["context_window"], 4096)
+        self.assertIsNone(model["max_input_tokens"])
         self.assertEqual(model["max_output_tokens"], 256)
 
     def test_opencode_rejects_conflicting_or_malformed_provider_identity(self):
@@ -108,12 +109,13 @@ class NormalizationTests(unittest.TestCase):
         self.assertEqual(result["observations"][0]["variant_ids"], ["high"])
         self.assertIsNone(result["host_version"])
 
-    def test_capabilities_and_conservative_input_limit(self):
+    def test_capabilities_and_separate_input_limit(self):
         m = d.normalize(opencode(), "opencode-v2", "host-a", TODAY)["inventory"]["models"][0]
         self.assertIn("vision", m["capabilities"])
         self.assertIn("tools", m["capabilities"])
         self.assertIn("text", m["capabilities"])
-        self.assertEqual(m["context_window"], 24000)
+        self.assertEqual(m["context_window"], 32000)
+        self.assertEqual(m["max_input_tokens"], 24000)
         self.assertEqual(m["max_output_tokens"], 4096)
         self.assertNotIn("cost_upper_bound_usd", m)
         self.assertIsNone(m["local"])

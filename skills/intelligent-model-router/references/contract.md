@@ -38,7 +38,7 @@ The router returns `insufficient_evidence` until all eligible identities are cov
 
 Required fields: `id`, `model_key`, `provider`, `api_model_id`, `access`, `observed_at`,
 `access_source`, `capabilities`, `actions`, `local`. Optional capacity fields are
-`context_window` and `max_output_tokens`. Null means unknown, not unlimited.
+`context_window`, `max_input_tokens` and `max_output_tokens`. The context limit covers input plus reserved output. A separate input cap covers only the input. Omit `max_input_tokens` for inventories without a separate input constraint. An explicit null input cap excludes the candidate when input tokens are requested.
 
 Costs and latency are request-specific caller-supplied observations/estimates:
 `estimated_cost_usd`, `cost_upper_bound_usd`, `estimated_latency_ms`.
