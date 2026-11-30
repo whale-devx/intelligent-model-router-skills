@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Preserve separate OpenCode input and combined-context limits when checking token capacity.
+
 - Show each candidate's supplied cost bound and comparison with a requested spending limit.
 
 - Enforce the documented YYYY-MM-DD format for CLI replay dates consistently across Python versions.

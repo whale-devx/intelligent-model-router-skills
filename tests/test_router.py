@@ -144,6 +144,22 @@ class RoutingTests(unittest.TestCase):
         self.request["task"].update(input_tokens=31000, output_tokens=2000)
         self.assertEqual(self.run_route()["status"], "no_eligible_models")
 
+    def test_input_limit_applies_only_to_input_and_remains_optional(self):
+        self.request["task"].update(input_tokens=24000, output_tokens=4096)
+        for model in self.request["models"]:
+            model.update(context_window=32000, max_output_tokens=4096, max_input_tokens=24000)
+        self.assertEqual(self.run_route()["status"], "selected")
+        self.request["task"]["input_tokens"] += 1
+        blocked = self.run_route()
+        self.assertTrue(all(r["reasons"] == ["input_capacity_insufficient_or_unknown"] for r in blocked["excluded"]))
+        self.assertEqual(blocked["status"], "no_eligible_models")
+        for model in self.request["models"]:
+            model["max_input_tokens"] = None
+        self.assertEqual(self.run_route()["status"], "no_eligible_models")
+        for model in self.request["models"]:
+            del model["max_input_tokens"]
+        self.assertEqual(self.run_route()["status"], "selected")
+
     def test_output_capacity(self):
         self.request["task"]["output_tokens"] = 9000
         self.assertEqual(self.run_route()["status"], "no_eligible_models")

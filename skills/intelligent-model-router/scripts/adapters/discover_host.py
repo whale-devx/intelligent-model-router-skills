@@ -221,10 +221,10 @@ def normalize(data: object, adapter: str, instance: str, observed_at: str, *,
             model["capabilities"] = sorted(set(capabilities))
             if len(model["capabilities"]) > 256:
                 fail()
-            context, input_limit = token_limit(limit.get("context")), token_limit(limit.get("input"))
-            if context is not None and limit.get("input") is not None:
-                context = min(context, input_limit) if input_limit is not None else None
-            model["context_window"] = context
+            model["context_window"] = token_limit(limit.get("context"))
+            input_limit = token_limit(limit.get("input"))
+            if "input" in limit:
+                model["max_input_tokens"] = input_limit
             model["max_output_tokens"] = token_limit(limit.get("output"))
             ids = []
             for variant in variants:

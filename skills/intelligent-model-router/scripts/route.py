@@ -53,6 +53,7 @@ MODEL = obj({
     "observed_at": DATE, "access_source": TEXT,
     "capabilities": STRINGS, "actions": ACTIONS,
     "context_window": {"type": ["integer", "null"], "minimum": 1},
+    "max_input_tokens": {"type": ["integer", "null"], "minimum": 1},
     "max_output_tokens": {"type": ["integer", "null"], "minimum": 1},
     "local": {"type": ["boolean", "null"]},
     "estimated_cost_usd": number(True), "cost_upper_bound_usd": number(True),
@@ -179,6 +180,9 @@ def eligibility(model: dict, task: dict, policy: dict, today: date) -> list[str]
     tokens = task.get("input_tokens", 0) + task.get("output_tokens", 0)
     if tokens and (model.get("context_window") is None or model["context_window"] < tokens):
         reasons.append("context_capacity_insufficient_or_unknown")
+    if task.get("input_tokens", 0) and "max_input_tokens" in model and (
+            model["max_input_tokens"] is None or model["max_input_tokens"] < task["input_tokens"]):
+        reasons.append("input_capacity_insufficient_or_unknown")
     if task.get("output_tokens", 0) and (model.get("max_output_tokens") is None or
                                         model["max_output_tokens"] < task["output_tokens"]):
         reasons.append("output_capacity_insufficient_or_unknown")

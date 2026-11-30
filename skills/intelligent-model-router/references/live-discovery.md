@@ -134,8 +134,11 @@ These can differ from the host ID. A row containing both provider forms must agr
 on the ID. No alias, API ID, reasoning effort, or quantization is guessed.
 Variants are listed but not selected or expanded into supposedly evaluated models.
 Capabilities and limits are host-reported assertions, not independent measurements.
-If a separate input limit is smaller than context, the routing context ceiling is
-conservatively capped at that input limit; no output allowance is invented.
+When the host supplies a separate input limit, the adapter preserves it as
+`max_input_tokens` alongside the combined context window and output limit. A
+reported zero input limit stays unknown. For example, 24,000 input tokens and
+4,096 reserved output tokens fit a 32,000-token window with respective input
+and output limits of 24,000 and 4,096.
 
 For Ollama, `/api/tags` alone does not provide dependable context/tool metadata, so
 these stay unknown. Both this helper and the older offline catalog importer now leave
