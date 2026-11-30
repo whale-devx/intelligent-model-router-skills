@@ -6,6 +6,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.svg">
   <img src="docs/assets/banner-light.svg" alt="可用模型经过证据与策略筛选，得出推荐或经宿主授权的交接方案。" width="1200">
 </picture>
 
