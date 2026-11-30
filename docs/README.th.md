@@ -1,10 +1,12 @@
+# Intelligent Model Router Skills
+
+[English](../README.md) · **ไทย** · [简体中文](../README.zh-CN.md)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
   <img src="assets/banner-light.svg" alt="เลือกจากโมเดลที่มีอยู่ แล้วคืนคำแนะนำหรือแผนส่งงานให้ Host ดำเนินการตามสิทธิ์" width="1200">
 </picture>
-
-# Intelligent Model Router Skills
 
 **ใช้โมเดลที่คุณมีอยู่แล้ว เลือกด้วยหลักฐานที่ตรวจสอบได้**
 
@@ -16,7 +18,7 @@
 [![สถานะ Alpha](https://img.shields.io/badge/stage-alpha-9a6700)](#current-status)
 [![สัญญาอนุญาต Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-0969da)](../LICENSE)
 
-[**เริ่มใช้งาน**](#quick-start) · [**การทำงาน**](#how-it-works) · [**เอกสาร**](README.md) · [**แผนพัฒนา**](ROADMAP.md) · [**English**](../README.md)
+[**เริ่มใช้งาน**](#quick-start) · [**การทำงาน**](#how-it-works) · [**เอกสาร**](README.md) · [**แผนพัฒนา**](ROADMAP.md)
 
 > [!IMPORTANT]
 > **0.1.0-alpha.1 เป็นตัวช่วยอ้างอิงแบบออฟไลน์** ปัจจุบันรับ Inventory และหลักฐานจาก Host
