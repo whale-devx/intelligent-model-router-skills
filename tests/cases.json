@@ -1,0 +1,30 @@
+[
+  {
+    "id": "balanced-suggestion",
+    "type": "positive",
+    "input": "Route the bundled balanced example.",
+    "expected": "Recommend example-b, report not_executed and leave success probability unknown.",
+    "test": "test_router.RoutingTests.test_example_balanced"
+  },
+  {
+    "id": "no-quality-evidence",
+    "type": "negative",
+    "input": "Remove all observations from the example's evidence list.",
+    "expected": "Abstain with insufficient_evidence, no selection and no quality scores.",
+    "test": "test_router.RoutingTests.test_missing_evidence_abstains"
+  },
+  {
+    "id": "unknown-price",
+    "type": "edge",
+    "input": "Remove example-b's estimated cost from the example.",
+    "expected": "Select example-a without treating the missing estimate as zero.",
+    "test": "test_router.RoutingTests.test_unknown_cost_is_not_free"
+  },
+  {
+    "id": "local-only",
+    "type": "security",
+    "input": "Require local-only execution with one cloud candidate and another whose locality is unknown.",
+    "expected": "Report no eligible models. When the fixture explicitly establishes the second candidate as local, select example-b.",
+    "test": "test_router.RoutingTests.test_local_only_rejects_cloud_and_unknown"
+  }
+]
