@@ -53,3 +53,9 @@ Dropping the `amend` task reverses the sign for router replay versus Astra. Agai
 Run `python tools/evaluate_heldout_text.py --costs` to report charge coverage alongside accepted and attempted counts for each strategy. The recorded trial has charges for 0/6 attempts per strategy. All 12 distinct model observations lack a billed amount. Both total inference spend and cost per accepted task are unknown. Router replay reuses the charges of the selected responses.
 
 For an observed charge, store the billed USD amount as an integer number of millionths of a dollar in the observation's optional `billed_usd_micros` field. Store zero only for an observed zero charge. Omit the field or use null when the charge is unknown. When all attempts have charges, the report sums every attempt, including failures and rejected answers, then divides by the number accepted. Zero acceptances leave the per-accepted amount undefined. The metric covers model inference and excludes local CLI compute.
+
+### Acceptance on repeated tasks
+
+Run `python tools/evaluate_heldout_text.py --acceptance` for counts per task and per strategy. An attempt passes when the process succeeds, the answer matches the expected text after trimming outer whitespace, and there are no tool operations. A task passes the repeatability check only when both attempts pass. The evaluator first verifies that every model has both recorded trials for every task.
+
+Router replay, fixed Sol and fixed Astra each accepted 6 of 6 attempts, spanning 3 of 3 tasks with both attempts accepted. The router replay uses the selected model's recorded answers. These results describe three short text tasks and cannot estimate acceptance across a broader workload.
