@@ -250,6 +250,19 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2, result.stdout)
         self.assertEqual(json.loads(result.stdout)["evidence_coverage"]["missing_model_keys"], [missing])
 
+    def test_cli_can_preserve_abstention_output_for_command_hosts(self):
+        self.request["models"] = []
+        args = [sys.executable, str(SCRIPTS / "route.py"), "--input", "-", "--as-of", TODAY.isoformat()]
+        data = json.dumps(self.request).encode()
+        default = subprocess.run(args, input=data, capture_output=True)
+        enabled = subprocess.run(args + ["--exit-zero-on-abstain"], input=data, capture_output=True)
+        self.assertEqual((default.returncode, enabled.returncode), (2, 0))
+        self.assertEqual(enabled.stdout, default.stdout)
+        self.assertEqual(json.loads(enabled.stdout)["status"], "needs_inventory")
+        invalid = subprocess.run(args + ["--exit-zero-on-abstain"], input=b"{}", capture_output=True)
+        self.assertEqual(invalid.returncode, 1)
+        self.assertEqual(json.loads(invalid.stdout)["status"], "invalid_input")
+
     def test_matching_discovery_placeholders_cannot_supply_quality(self):
         model = self.request["models"][0]
         old = model["model_key"]

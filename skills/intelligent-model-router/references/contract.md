@@ -160,6 +160,7 @@ the request's permission limit. Automatic planning tries switch, invoke and
 delegate in order. Treat reason text as explanatory prose.
 
 Exit codes: 0 selected/schema printed; 2 abstention; 1 invalid/unreadable input.
+For hosts that discard output on nonzero exit, `--exit-zero-on-abstain` also returns 0 for a valid abstention. Read the JSON `status` to distinguish it from a selection. Invalid input still returns 1.
 Malformed CLI arguments use argparse's exit code 2. Default date is UTC today;
 `--as-of YYYY-MM-DD` is for reproducible replay, not falsifying live freshness.
 

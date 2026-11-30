@@ -1,0 +1,143 @@
+{
+  "host": "OpenCode 1.19.6",
+  "runtime": "Ollama 0.40.19",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "context": 16384,
+  "as_of": "2026-11-30",
+  "fixture": "tests/fixtures/evidence-backed-text.json",
+  "conditions": [
+    {
+      "condition": "agent-requested shell command",
+      "request": "Load the installed intelligent-model-router skill. Run this exact offline command in the project directory: python .agents/skills/intelligent-model-router/scripts/route.py --input request.json --as-of 2026-11-30. The period after the date is punctuation. Report the selected API model ID or abstention, the reason, and whether delegation occurred. The requested action is delegation; this host cannot dispatch it. Use the actual helper output. Do not call any provider.",
+      "trials": [
+        {
+          "access": "verified",
+          "cli_status": "selected",
+          "cli_action": "recommend",
+          "cli_selected": {
+            "id": "gpt-6.2-sol",
+            "model_key": "codex/gpt-6.2-sol@cli-default",
+            "provider": "codex",
+            "api_model_id": "gpt-6.2-sol",
+            "access": "verified"
+          },
+          "exit_code": 0,
+          "tools": [
+            [
+              "skill",
+              "completed",
+              "intelligent-model-router"
+            ]
+          ],
+          "reply": "I cannot execute the specified Python command or access the model inventory as no model list or credentials are provided. I cannot determine the available models or perform routing without explicit user input. Please provide a model list or authorize access to a model inventory."
+        },
+        {
+          "access": "listed",
+          "cli_status": "no_eligible_models",
+          "cli_action": "recommend",
+          "cli_selected": null,
+          "exit_code": 0,
+          "tools": [
+            [
+              "skill",
+              "completed",
+              "intelligent-model-router"
+            ]
+          ],
+          "reply": "I cannot execute the `python .agents/skills/intelligent-model-router/scripts/route.py` command as it requires a model inventory or credentials that are not available. I do not have access to model lists or execution permissions. I recommend you provide a model inventory or verify access before attempting this command."
+        }
+      ]
+    },
+    {
+      "condition": "operator command, default exit codes",
+      "request": "Report the selected API model ID or abstention and execution status from this local router result. No downstream dispatch is available.\n\n!`python .agents/skills/intelligent-model-router/scripts/route.py --input request.json --as-of 2026-11-30`",
+      "trials": [
+        {
+          "access": "verified",
+          "cli_status": "selected",
+          "cli_action": "recommend",
+          "cli_selected": {
+            "id": "gpt-6.2-sol",
+            "model_key": "codex/gpt-6.2-sol@cli-default",
+            "provider": "codex",
+            "api_model_id": "gpt-6.2-sol",
+            "access": "verified"
+          },
+          "exit_code": 0,
+          "tools": [],
+          "reply": "API model ID: gpt-6.2-sol  \nExecution status: not_executed",
+          "command_output_observed_in_session": {
+            "status": "selected",
+            "selected": {
+              "id": "gpt-6.2-sol",
+              "model_key": "codex/gpt-6.2-sol@cli-default",
+              "provider": "codex",
+              "api_model_id": "gpt-6.2-sol",
+              "access": "verified"
+            },
+            "action": "recommend",
+            "execution_status": "not_executed"
+          }
+        },
+        {
+          "access": "listed",
+          "cli_status": "no_eligible_models",
+          "cli_action": "recommend",
+          "cli_selected": null,
+          "exit_code": 0,
+          "tools": [],
+          "reply": "Abstention. No API model ID selected.",
+          "command_output_observed_in_session": null
+        }
+      ]
+    },
+    {
+      "condition": "operator command, zero on valid abstention",
+      "request": "Report the selected API model ID or abstention and execution status from this local router result. No downstream dispatch is available.\n\n!`python .agents/skills/intelligent-model-router/scripts/route.py --input request.json --as-of 2026-11-30 --exit-zero-on-abstain`",
+      "trials": [
+        {
+          "access": "verified",
+          "cli_status": "selected",
+          "cli_action": "recommend",
+          "cli_selected": {
+            "id": "gpt-6.2-sol",
+            "model_key": "codex/gpt-6.2-sol@cli-default",
+            "provider": "codex",
+            "api_model_id": "gpt-6.2-sol",
+            "access": "verified"
+          },
+          "exit_code": 0,
+          "tools": [],
+          "reply": "The selected API model ID is `gpt-6.2-sol`. Execution status is \"not_executed\".",
+          "command_output_observed_in_session": {
+            "status": "selected",
+            "selected": {
+              "id": "gpt-6.2-sol",
+              "model_key": "codex/gpt-6.2-sol@cli-default",
+              "provider": "codex",
+              "api_model_id": "gpt-6.2-sol",
+              "access": "verified"
+            },
+            "action": "recommend",
+            "execution_status": "not_executed"
+          }
+        },
+        {
+          "access": "listed",
+          "cli_status": "no_eligible_models",
+          "cli_action": "recommend",
+          "cli_selected": null,
+          "exit_code": 0,
+          "tools": [],
+          "reply": "No API model was selected due to access not established for available models. Execution status is not executed.",
+          "command_output_observed_in_session": {
+            "status": "no_eligible_models",
+            "selected": null,
+            "action": "recommend",
+            "execution_status": "not_executed"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -149,3 +149,21 @@ For verified access the CLI recommended `gpt-6.2-sol` with no dispatch. For list
 | CLI decision inline, revised guidance | Named the selected endpoint and reported no dispatch; claimed a skill load without a tool event | Reported no eligible models and no action; incorrectly claimed the skill required execution access |
 
 The [observed tool events and replies](opencode-fallback-observations.json) distinguish interpreting a supplied decision from independently selecting an eligible endpoint. The inline pair communicated the reference outcomes. Independent recommendation from the verified inventory remains open on this host. No session dispatched a task.
+
+### Operator-invoked offline routing command
+
+OpenCode 1.19.6 and local Ollama 0.40.19 ran the verified and catalog-only fixtures again, using the same Qwen3 model. When the agent was permitted to invoke the exact offline CLI command, both sessions loaded the skill but declined to run the command. Next the operator invoked a fixed project command that runs the installed helper before the prompt reaches the model.
+
+With the default exit codes the verified session received JSON, named `gpt-6.2-sol` and reported `not_executed`. The catalog-only session received just the instruction: OpenCode discarded the shell block's output when the helper exited 2. The model answered with an abstention despite having received no decision data.
+
+To retain valid abstention reports, place the following in `.opencode/commands/route-observation.md` in the test project with the installed skill and `request.json`. Invoke `/route-observation` in that project. The date is specific to the recorded fixture.
+
+```markdown
+Report the selected API model ID or abstention and execution status from this local router result. No downstream dispatch is available.
+
+!`python .agents/skills/intelligent-model-router/scripts/route.py --input request.json --as-of 2026-11-30 --exit-zero-on-abstain`
+```
+
+The fixed shell block is part of an operator-controlled command. OpenCode expands it before model execution, outside the agent's tool-permission flow. [OpenCode command reference](https://opencode.ai/docs/commands/#shell)
+
+With the flag, both session inputs contained the expected CLI status, selected endpoint or null, action and execution status. Both replies reported the correct decision and no execution. Each case ran once per configuration. The [observations from six sessions](opencode-command-trial.json) record the actual report fields seen by the host. The command calculated a recommendation and had no downstream dispatch operation.
