@@ -5,9 +5,9 @@
 在移交任务或创建子智能体之前，根据任务需求，从你**实际有权使用**的模型中选择。路由器给出选择理由、证据日期和排除原因；宿主决定是否执行。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-light.svg">
-  <img src="docs/assets/banner-light.svg" alt="可用模型经过证据与策略筛选，得出推荐或经宿主授权的交接方案。" width="1200">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-zh-CN-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-zh-CN-light.svg">
+  <img src="docs/assets/banner-zh-CN-light.svg" alt="可用模型经过证据与策略筛选，得出推荐或经宿主授权的交接方案。" width="1200">
 </picture>
 
 ## 安装并提出第一个请求
