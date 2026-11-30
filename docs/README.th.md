@@ -3,9 +3,9 @@
 [English](../README.md) · **ไทย** · [简体中文](../README.zh-CN.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
-  <img src="assets/banner-light.svg" alt="เลือกจากโมเดลที่มีอยู่ แล้วคืนคำแนะนำหรือแผนส่งงานให้ Host ดำเนินการตามสิทธิ์" width="1200">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-th-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-th-light.svg">
+  <img src="assets/banner-th-light.svg" alt="เลือกจากโมเดลที่มีอยู่ แล้วคืนคำแนะนำหรือแผนส่งงานให้ Host ดำเนินการตามสิทธิ์" width="1200">
 </picture>
 
 **ใช้โมเดลที่คุณมีอยู่แล้ว เลือกด้วยหลักฐานที่ตรวจสอบได้**
