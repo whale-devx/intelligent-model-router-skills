@@ -20,3 +20,5 @@ Use English for primary technical docs; translations are welcome with synchroniz
 
 By submitting contributions you agree they may be distributed under this project's
 Apache-2.0 license and confirm you have the right to submit them.
+
+The [offline scenario index](tests/cases.json) pairs each input and expected outcome with its owning Python unittest. Run the tests from the repository root with `python -m unittest discover -s tests -v`. The index covers helper behavior. Agent activation requires a separate host trial.
