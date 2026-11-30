@@ -426,6 +426,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", help="Request JSON file, or - for stdin")
     parser.add_argument("--as-of", help="Reproducible evaluation date, YYYY-MM-DD; default UTC today")
+    parser.add_argument("--exit-zero-on-abstain", action="store_true",
+                        help="Return exit code 0 for a valid abstention report")
     parser.add_argument("--schema", action="store_true", help="Print the request JSON Schema")
     args = parser.parse_args()
     if args.schema:
@@ -440,7 +442,7 @@ def main() -> int:
             today = date.fromisoformat(args.as_of)
         result = route(read_request(args.input), today)
         print(json.dumps(result, indent=2, allow_nan=False))
-        return 0 if result["status"] == "selected" else 2
+        return 0 if result["status"] == "selected" or args.exit_zero_on_abstain else 2
     except (InputError, ValueError, OSError, RecursionError, OverflowError):
         # Do not echo attacker-controlled input, filesystem paths, or secrets.
         print(json.dumps({"status": "invalid_input", "execution_status": "not_executed",
