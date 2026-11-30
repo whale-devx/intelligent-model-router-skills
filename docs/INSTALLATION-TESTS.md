@@ -15,12 +15,12 @@ Use a completed run's artifacts for results; the existence of this workflow is n
 | Installation | Codex and Claude Code *target directories*, project/global scope, default/copy methods | These hosts were launched, authenticated, or tested |
 | Public source | Install from an exact public GitHub commit as well as a local checkout | Private-repository authentication |
 | Integrity | Every delivered file matches a source SHA-256 manifest after LF normalization | An independently signed release or the CLI's own lockfile hash |
-| Installed helpers | Run the synthetic routing example and empty-inventory import outside the repository | Real rankings, model discovery, model calls, or subagent creation |
+| Installed helpers | Run the synthetic routing example, import an empty inventory and read back one synthetic feedback record outside the repository | Real rankings, model discovery, model calls, or subagent creation |
 
 The full matrix is 2 operating systems × 2 source modes × 2 installer targets ×
 2 scopes × 2 methods = **32 installation cases**. Package tests additionally run on
 Python 3.10 and 3.13. Each case independently checks install, listing, complete file
-integrity, and execution of both installed offline helpers. Default mode lets the
+integrity, and execution of the routing, discovery and feedback helpers. Default mode lets the
 installer choose its normal link/copy behavior; the report records the resulting
 file type rather than asserting Windows symlink privileges.
 

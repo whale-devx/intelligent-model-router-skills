@@ -218,6 +218,11 @@ class IsolationTests(unittest.TestCase):
                     if mode == "executes":
                         decision["execution_status"] = "executed"
                     return json.dumps(decision)
+                if "record" in command:
+                    return "{}"
+                if "summary" in command:
+                    return json.dumps([] if mode == "lost-feedback" else
+                                      [{"model": "example-b", "attempts": 1, "accepted": 1, "rejected": 0}])
                 return '{"models": []}'
 
             with patch("install_smoke.run", side_effect=fake_run):
@@ -230,7 +235,7 @@ class IsolationTests(unittest.TestCase):
         self.assertEqual(result["host_activation"], "not_tested")
 
     def test_mocked_installer_failures_recorded(self):
-        for mode in ("missing", "corrupt", "not-listed", "executes"):
+        for mode in ("missing", "corrupt", "not-listed", "executes", "lost-feedback"):
             with self.subTest(mode=mode):
                 result = self.fake_case(mode)
                 self.assertEqual(result["status"], "failed")
