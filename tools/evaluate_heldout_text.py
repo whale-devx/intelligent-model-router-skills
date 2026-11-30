@@ -49,7 +49,27 @@ def observed_cost(cohort, accepted):
             "usd_micros_per_accepted": total / accepted if total is not None and accepted else None}
 
 
-def evaluate(paired=False, costs=False):
+def task_acceptance(cohort, tasks):
+    """Count a task as consistently accepted only if every recorded trial passed."""
+    outcomes = {task: [] for task in tasks}
+    for row in cohort:
+        task = row["task"]
+        passed = (row["exit_code"] == 0 and isinstance(row["answer"], str)
+                  and row["answer"].strip() == tasks[task] and not row["operations"])
+        outcomes[task].append(passed)
+    if not outcomes or not all(outcomes.values()):
+        raise ValueError("Expected observations for every task")
+    counts = {task: {"accepted": sum(results), "attempts": len(results)}
+              for task, results in outcomes.items()}
+    accepted = sum(row["accepted"] for row in counts.values())
+    consistent = sum(all(results) for results in outcomes.values())
+    return {"by_task": counts, "accepted_attempts": accepted, "attempts": len(cohort),
+            "accepted_attempt_rate": accepted / len(cohort),
+            "all_trials_accepted_tasks": consistent, "tasks": len(outcomes),
+            "all_trials_accepted_task_rate": consistent / len(outcomes)}
+
+
+def evaluate(paired=False, costs=False, acceptance=False):
     plan = load("tests/fixtures/evidence-backed-text.json")
     decisions = load("docs/heldout-text-decisions.json")
     rows = load("docs/heldout-text-observations.json")
@@ -76,8 +96,11 @@ def evaluate(paired=False, costs=False):
     for strategy in ["router", *models]:
         cohort = [r for r in rows if r["model"] == (
             by_task[r["task"]]["selected"] if strategy == "router" else strategy)]
-        accepted = sum(r["exit_code"] == 0 and isinstance(r["answer"], str)
-                       and r["answer"].strip() == tasks[r["task"]] and not r["operations"] for r in cohort)
+        acceptance_report = task_acceptance(cohort, tasks)
+        if acceptance:
+            summaries[strategy] = acceptance_report
+            continue
+        accepted = acceptance_report["accepted_attempts"]
         if costs:
             cost_summaries[strategy] = observed_cost(cohort, accepted)
             continue
@@ -106,5 +129,7 @@ if __name__ == "__main__":
     mode.add_argument("--costs", action="store_true", help="report observed inference charges and coverage")
     mode.add_argument("--paired-latency", action="store_true",
                         help="compare matched latency differences and leave one task out at a time")
+    mode.add_argument("--acceptance", action="store_true",
+                      help="report exact-match acceptance by attempt and across all repetitions of each task")
     args = parser.parse_args()
-    print(json.dumps(evaluate(args.paired_latency, args.costs), indent=2))
+    print(json.dumps(evaluate(args.paired_latency, args.costs, args.acceptance), indent=2))
