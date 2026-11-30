@@ -6,6 +6,11 @@ import subprocess
 import sys
 import time
 
+if __package__:
+    from .text_observation import accepted_answer
+else:
+    from text_observation import accepted_answer
+
 ROOT = Path(__file__).resolve().parents[1]
 AS_OF = "2026-11-30"
 
@@ -44,9 +49,7 @@ def evaluate():
     for model in plan["models"]:
         rows = [r for r in observations if r["model"] == model]
         times = sorted(r["elapsed_seconds"] for r in rows)
-        accepted = sum(r["exit_code"] == 0 and isinstance(r["answer"], str)
-                       and r["answer"].strip() == tasks[r["task"]]["expected"]
-                       and not r["operations"] for r in rows)
+        accepted = sum(accepted_answer(r, tasks[r["task"]]["expected"]) for r in rows)
         fixed[model] = {"accepted": accepted, "attempts": len(rows),
                         "process_failures": sum(r["exit_code"] != 0 for r in rows),
                         "tool_policy_violations": sum(bool(r["operations"]) for r in rows),

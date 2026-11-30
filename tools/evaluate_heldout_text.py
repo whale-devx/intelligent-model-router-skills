@@ -8,6 +8,11 @@ import statistics
 import subprocess
 import sys
 
+if __package__:
+    from .text_observation import accepted_answer
+else:
+    from text_observation import accepted_answer
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -54,9 +59,7 @@ def task_acceptance(cohort, tasks):
     outcomes = {task: [] for task in tasks}
     for row in cohort:
         task = row["task"]
-        passed = (row["exit_code"] == 0 and isinstance(row["answer"], str)
-                  and row["answer"].strip() == tasks[task] and not row["operations"])
-        outcomes[task].append(passed)
+        outcomes[task].append(accepted_answer(row, tasks[task]))
     if not outcomes or not all(outcomes.values()):
         raise ValueError("Expected observations for every task")
     counts = {task: {"accepted": sum(results), "attempts": len(results)}
