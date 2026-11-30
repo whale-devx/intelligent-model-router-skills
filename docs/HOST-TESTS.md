@@ -119,6 +119,32 @@ python skills/intelligent-model-router/scripts/adapters/discover_host.py --adapt
 
 ## Ollama 0.40.19 live inventory on Windows
 
+### From a listed tag to an observed text response
+
+On 2026-11-30 a fresh loopback-only Ollama 0.40.19 process on Windows used an
+isolated home, an existing local model store, and `OLLAMA_NO_CLOUD=1`. The operator
+listed the models with the Ollama discovery adapter and selected `qwen2.5:1.5b`.
+A separate text request to that same server asked for the single word `MAPLE`.
+It returned `MAPLE` with `done: true`. The returned model name matched the request,
+and the digest of the resident model matched the adapter's listing observation.
+See the [recorded request and responses](ollama-text-access.json),
+[generation API](https://docs.ollama.com/api/generate) and
+[running-model API](https://docs.ollama.com/api/ps).
+
+The operator then ran the offline router twice for a low-risk English text
+recommendation with no quality evidence. The catalog entry yielded
+`no_eligible_models`. In a copy of the entry, the operator recorded verified
+access, the source of that verification, and the observed text capability.
+That copy yielded `insufficient_evidence`. Both router runs reported
+`not_executed`. The text request was a separate operator action. The endpoint
+kept its `unmapped:` key and recommendation-only actions throughout.
+
+This records one successful call to a specific local model revision. Recheck the
+model name, running digest and observation date before reusing this procedure.
+The experiment leaves benchmark identity, comparative quality and delegation open.
+
+### Listing an empty and a populated store
+
 A disposable Ollama server listened on a loopback port with a fresh model store and isolated home directories. The Windows amd64 archive matched the SHA-256 digest published for the [0.40.19 release](https://github.com/ollama/ollama/releases/tag/v0.40.19). The server's version endpoint reported 0.40.19.
 
 | Model store | Live tags response | Router adapter result |
