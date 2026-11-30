@@ -127,6 +127,12 @@ def check_case(root: Path, cache: Path, source: str, expected: dict[str, str],
             str(installed / "assets/inventory-template.json"), "--format", "inventory",
         ], outside, env, case["steps"]))
         require(inventory == {"models": []}, "Installed discovery helper did not preserve empty inventory")
+        feedback = [sys.executable, str(installed / "scripts/feedback.py"), "--db", str(outside / "trial.sqlite")]
+        run(feedback + ["record", "--attempt", "installation-check", "--model", "example-b",
+                        "--outcome", "accepted"], outside, env, case["steps"])
+        counts = json.loads(run(feedback + ["summary"], outside, env, case["steps"]))
+        require(counts == [{"model": "example-b", "attempts": 1, "accepted": 1, "rejected": 0}],
+                "Installed feedback helper did not report the recorded synthetic outcome")
         require(manifest(installed) == expected, "Executing helpers changed installed package content")
         case.update(status="passed", files_verified=len(expected),
                     target_kind="symlink" if installed.is_symlink() else "directory",

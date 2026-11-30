@@ -13,7 +13,7 @@ import yaml
 
 NAME = "intelligent-model-router"
 REQUIRED = {
-    "SKILL.md", "LICENSE", "scripts/route.py", "scripts/discover.py",
+    "SKILL.md", "LICENSE", "scripts/route.py", "scripts/discover.py", "scripts/feedback.py",
     "references/contract.md", "references/host-protocol.md", "references/sources.md",
     "assets/example-request.json", "assets/inventory-template.json",
 }
